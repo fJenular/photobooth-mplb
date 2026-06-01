@@ -257,7 +257,7 @@ export default function CapturePage() {
     setIsCounting(true);
     isCountingRef.current = true;
 
-    let count = 1;
+    let count = 3;
     setCountdown(count);
     playSound('beep');
 
@@ -293,11 +293,8 @@ export default function CapturePage() {
       canvas.width = video.videoWidth;
       canvas.height = video.videoHeight;
 
-      // Mirror capture image
-      ctx.translate(canvas.width, 0);
-      ctx.scale(-1, 1);
+      // Capture actual camera frame without mirroring
       ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
 
       const newPhoto = canvas.toDataURL('image/jpeg', 0.85);
       
@@ -360,8 +357,8 @@ export default function CapturePage() {
       </header>
 
       {/* Main Panel */}
-      <main className="w-full max-w-6xl flex-1 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_300px] lg:grid-cols-[minmax(0,1fr)_340px] gap-4 md:gap-5 py-4 md:py-5 z-10 items-start">
-        <section className="order-1 flex flex-col gap-3 md:gap-4 min-w-0">
+      <main className="w-full max-w-6xl flex-1 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-4 lg:gap-5 py-4 lg:py-5 z-10 items-start">
+        <section className="order-1 flex flex-col gap-3 lg:gap-4 min-w-0">
           <div className="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm">
             <div className="flex items-center justify-between gap-4 mb-3">
               <div>
@@ -508,46 +505,48 @@ export default function CapturePage() {
           </div>
         </section>
 
-        <aside className="order-2 md:sticky md:top-5 flex flex-col gap-3 md:gap-4 bg-white/95 border border-slate-200 shadow-sm rounded-3xl p-4 md:p-5 backdrop-blur">
-          <div className="flex items-center justify-between gap-3">
-            <div className="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400">Frame Preview</div>
-            <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-blue-600">
-              6 Shots
-            </span>
-          </div>
-          <div className="mx-auto w-full max-w-[180px] md:max-w-[220px] border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
-            <img
-              src="/frame.png"
-              alt="Frame Preview"
-              className="w-full h-auto object-cover"
-            />
-          </div>
+        <aside className="order-2 lg:sticky lg:top-5 flex flex-col gap-3 lg:gap-4 bg-white/95 border border-slate-200 shadow-sm rounded-3xl p-4 lg:p-5 backdrop-blur">
+          <div className="hidden lg:block">
+            <div className="flex items-center justify-between gap-3">
+              <div className="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400">Frame Preview</div>
+              <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-blue-600">
+                6 Shots
+              </span>
+            </div>
+            <div className="mx-auto w-full max-w-[180px] md:max-w-[220px] border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
+              <img
+                src="/frame.png"
+                alt="Frame Preview"
+                className="w-full h-auto object-cover"
+              />
+            </div>
 
-          <div className="bg-slate-50 border border-slate-200 rounded-3xl p-3 md:p-4">
-            <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400 mb-3">Snap Photo Queue</p>
-            <div className="grid grid-cols-3 gap-2">
-              {Array.from({ length: requiredSnaps }).map((_, idx) => (
-                <div key={idx} className="aspect-square rounded-2xl border border-slate-200 bg-slate-100 overflow-hidden flex items-center justify-center">
-                  {capturedPhotos[idx] ? (
-                    <img src={capturedPhotos[idx]} alt={`Snap ${idx + 1}`} className="w-full h-full object-cover" />
-                  ) : (
-                    <span className="text-[10px] font-bold text-slate-400">{idx + 1}</span>
-                  )}
-                </div>
-              ))}
+            <div className="bg-slate-50 border border-slate-200 rounded-3xl p-3 md:p-4">
+              <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400 mb-3">Snap Photo Queue</p>
+              <div className="grid grid-cols-3 gap-2">
+                {Array.from({ length: requiredSnaps }).map((_, idx) => (
+                  <div key={idx} className="aspect-square rounded-2xl border border-slate-200 bg-slate-100 overflow-hidden flex items-center justify-center">
+                    {capturedPhotos[idx] ? (
+                      <img src={capturedPhotos[idx]} alt={`Snap ${idx + 1}`} className="w-full h-full object-cover" />
+                    ) : (
+                      <span className="text-[10px] font-bold text-slate-400">{idx + 1}</span>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="grid gap-2.5 md:gap-3">
+          <div className="grid gap-3">
             <button
               onClick={handleCaptureSequence}
               disabled={isCounting || !cameraActive}
-              className={`w-full py-4 flex justify-center items-center gap-2 text-white font-bold text-sm rounded-full transition ${
+              className={`w-full min-h-[60px] md:min-h-[72px] px-5 md:px-6 flex justify-center items-center gap-3 font-bold text-base md:text-lg rounded-[48px] transition border shadow-sm ${
                 isCounting || !cameraActive
-                  ? 'bg-slate-300 text-slate-500 cursor-not-allowed'
-                  : 'bg-blue-600 hover:bg-blue-700'
+                  ? 'bg-slate-100 border-slate-200 text-slate-500 cursor-not-allowed'
+                  : 'bg-white border-red-500 text-red-600 hover:bg-slate-50'
               }`}>
-              <Camera className="w-5 h-5" />
+              <Camera className="w-6 h-6 text-red-600" />
               {isCounting ? 'MENGAMBIL FOTO...' : 'AMBIL FOTO'}
             </button>
             <button
@@ -559,7 +558,7 @@ export default function CapturePage() {
                 setIsCounting(false);
                 isCountingRef.current = false;
               }}
-              className="w-full py-3 rounded-full bg-slate-100 text-slate-700 font-bold text-xs uppercase tracking-[0.2em] hover:bg-slate-200 transition"
+              className="w-full min-h-[52px] md:min-h-[60px] px-5 md:px-6 rounded-[48px] bg-slate-100 text-slate-700 font-bold text-sm uppercase tracking-[0.18em] hover:bg-slate-200 transition"
             >
               Mulai Ulang
             </button>

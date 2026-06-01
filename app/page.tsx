@@ -112,7 +112,7 @@ export default function HomePage() {
         <div className="w-full md:w-2/5 flex flex-col items-center md:items-start justify-center gap-5 animate-fade-in animate-delay-400 px-4 md:px-0">
           <div className="bg-white border border-slate-200 shadow-md rounded-3xl p-4 md:p-6 w-full flex flex-col items-center md:items-start gap-1 animate-fade-in animate-pop animate-delay-300">
             <div className="bg-amber-400 text-black font-extrabold text-xs px-3 py-1 rounded-full shadow-sm uppercase tracking-widest rotate-[-1deg]">
-              2 June 2025
+              2 June 2026
             </div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-blue-600 tracking-tight leading-tight">
               Take Your Time
