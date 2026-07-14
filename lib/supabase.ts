@@ -42,18 +42,34 @@ export function clearSupabaseConfig() {
   }
 }
 
+let cachedClient: any = null;
+let cachedUrl = '';
+let cachedAnonKey = '';
+
 // Dynamically create a Supabase client
 export function getSupabaseClient() {
   const { url, anonKey } = getSupabaseConfig();
   if (!url || !anonKey) {
     return null;
   }
+
+  // Return cached client if config hasn't changed
+  if (cachedClient && cachedUrl === url && cachedAnonKey === anonKey) {
+    return cachedClient;
+  }
+
   try {
-    return createClient(url, anonKey, {
+    const client = createClient(url, anonKey, {
       auth: {
         persistSession: false,
       }
     });
+    
+    cachedClient = client;
+    cachedUrl = url;
+    cachedAnonKey = anonKey;
+
+    return client;
   } catch (error) {
     console.error('Failed to initialize Supabase client:', error);
     return null;
@@ -63,7 +79,7 @@ export function getSupabaseClient() {
 // Check connection and check if table & bucket exist
 export async function testSupabaseConnection(url: string, anonKey: string): Promise<{ success: boolean; message: string }> {
   try {
-    const client = createClient(url, anonKey);
+    const client = createClient(url, anonKey, { auth: { persistSession: false } });
     
     // 1. Test query (captures table)
     const { data, error } = await client

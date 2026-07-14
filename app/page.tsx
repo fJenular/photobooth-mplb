@@ -78,7 +78,7 @@ export default function HomePage() {
           </div>
           <div className="flex flex-col">
             <span className="text-lg font-extrabold text-blue-600 tracking-tight leading-none">
-              LEPAS JUANG #2
+              Masa Pengenalan Lingkungan Boarding | Angkatan #6
             </span>
             <span className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mt-0.5">
               SMK TI BAZMA • TAKE YOUR TIME
@@ -103,22 +103,22 @@ export default function HomePage() {
         {/* Logo Column */}
         <div className="w-full md:w-3/5 flex items-center justify-center md:justify-start animate-fade-in animate-delay-100">
           <img 
-            src="/Graduation.svg" 
-            alt="Graduation Logo" 
-            className="w-[500px] max-w-full h-auto block animate-float animate-fade-in animate-delay-200" />
+            src="/Logo.png" 
+            alt="Logo" 
+            className="w-[550px] md:w-[650px] max-w-[110%] md:max-w-[115%] h-auto block animate-float animate-fade-in animate-delay-200" />
         </div>
 
         {/* Content Column */}
         <div className="w-full md:w-2/5 flex flex-col items-center md:items-start justify-center gap-5 animate-fade-in animate-delay-400 px-4 md:px-0">
           <div className="bg-white border border-slate-200 shadow-md rounded-3xl p-4 md:p-6 w-full flex flex-col items-center md:items-start gap-1 animate-fade-in animate-pop animate-delay-300">
             <div className="bg-amber-400 text-black font-extrabold text-xs px-3 py-1 rounded-full shadow-sm uppercase tracking-widest rotate-[-1deg]">
-              2 June 2026
+              15 July 2026
             </div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-blue-600 tracking-tight leading-tight">
               Take Your Time
             </h1>
             <p className="text-slate-500 text-xs sm:text-sm font-semibold mt-1 leading-relaxed">
-              Selamat Datang di Photobooth Lepas Juang #2 SMK TI Bazma. Abadikan momen kelulusan secara online & offline!
+              Selamat Datang di Photobooth Masa Pengenalan Lingkungan Boarding Angkatan #6 SMK TI BAZMA!
             </p>
           </div>
 

@@ -41,7 +41,7 @@ export default function CapturePage() {
   const streamRef = useRef<MediaStream | null>(null);
 
   // Required snaps count
-  const requiredSnaps = 6;
+  const requiredSnaps = 1;
   const capturedCount = capturedPhotos.filter(Boolean).length;
   const isInsecureLanAccess = () => {
     if (typeof window === 'undefined') return false;
@@ -357,8 +357,8 @@ export default function CapturePage() {
       </header>
 
       {/* Main Panel */}
-      <main className="w-full max-w-6xl flex-1 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-4 lg:gap-5 py-4 lg:py-5 z-10 items-start">
-        <section className="order-1 flex flex-col gap-3 lg:gap-4 min-w-0">
+      <main className="w-full max-w-4xl flex-1 flex flex-col gap-4 lg:gap-5 py-4 lg:py-5 z-10 items-center justify-center mx-auto">
+        <section className="w-full flex flex-col gap-3 lg:gap-4 min-w-0">
           <div className="bg-white border border-slate-200 rounded-3xl p-4 shadow-sm">
             <div className="flex items-center justify-between gap-4 mb-3">
               <div>
@@ -503,41 +503,8 @@ export default function CapturePage() {
               </div>
             )}
           </div>
-        </section>
 
-        <aside className="order-2 lg:sticky lg:top-5 flex flex-col gap-3 lg:gap-4 bg-white/95 border border-slate-200 shadow-sm rounded-3xl p-4 lg:p-5 backdrop-blur">
-          <div className="hidden lg:block">
-            <div className="flex items-center justify-between gap-3">
-              <div className="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400">Frame Preview</div>
-              <span className="rounded-full bg-blue-50 px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-blue-600">
-                6 Shots
-              </span>
-            </div>
-            <div className="mx-auto w-full max-w-[180px] md:max-w-[220px] border border-slate-200 rounded-3xl overflow-hidden shadow-sm">
-              <img
-                src="/frame.png"
-                alt="Frame Preview"
-                className="w-full h-auto object-cover"
-              />
-            </div>
-
-            <div className="bg-slate-50 border border-slate-200 rounded-3xl p-3 md:p-4">
-              <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-slate-400 mb-3">Snap Photo Queue</p>
-              <div className="grid grid-cols-3 gap-2">
-                {Array.from({ length: requiredSnaps }).map((_, idx) => (
-                  <div key={idx} className="aspect-square rounded-2xl border border-slate-200 bg-slate-100 overflow-hidden flex items-center justify-center">
-                    {capturedPhotos[idx] ? (
-                      <img src={capturedPhotos[idx]} alt={`Snap ${idx + 1}`} className="w-full h-full object-cover" />
-                    ) : (
-                      <span className="text-[10px] font-bold text-slate-400">{idx + 1}</span>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="grid gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
             <button
               onClick={handleCaptureSequence}
               disabled={isCounting || !cameraActive}
@@ -558,12 +525,12 @@ export default function CapturePage() {
                 setIsCounting(false);
                 isCountingRef.current = false;
               }}
-              className="w-full min-h-[52px] md:min-h-[60px] px-5 md:px-6 rounded-[48px] bg-slate-100 text-slate-700 font-bold text-sm uppercase tracking-[0.18em] hover:bg-slate-200 transition"
+              className="w-full min-h-[52px] md:min-h-[72px] px-5 md:px-6 rounded-[48px] bg-slate-100 text-slate-700 font-bold text-sm uppercase tracking-[0.18em] hover:bg-slate-200 transition border border-transparent"
             >
               Mulai Ulang
             </button>
           </div>
-        </aside>
+        </section>
       </main>
 
       {/* Hidden canvas helper */}

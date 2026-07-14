@@ -9,12 +9,7 @@ import { ArrowLeft, Download, Home, Printer, QrCode, RotateCcw } from 'lucide-re
 import { QRCodeSVG } from 'qrcode.react';
 
 const PHOTO_SLOTS = [
-  { left: 0.04, top: 0.0, width: 0.45, height: 0.25 },
-  { left: 0.04, top: 0.28, width: 0.45, height: 0.25 },
-  { left: 0.04, top: 0.50, width: 0.45, height: 0.25 },
-  { left: 0.54, top: 0.0, width: 0.45, height: 0.25 },
-  { left: 0.52, top: 0.28, width: 0.45, height: 0.25 },
-  { left: 0.52, top: 0.50, width: 0.45, height: 0.25 },
+  { left: 0.0, top: 0.0, width: 1.0, height: 1.0 },
 ];
 
 const FRAME_ID = 'frame.png';
@@ -299,7 +294,7 @@ export default function SharePage() {
           </span>
 
           {finalImage ? (
-            <div className="bg-white border border-slate-200/80 shadow-md rounded-[2rem] p-3 md:p-4 overflow-hidden w-full max-w-[min(82vw,300px)] md:max-w-[min(48vw,380px)] mx-auto relative">
+            <div className="bg-white border border-slate-200/80 shadow-md rounded-[2rem] p-3 md:p-4 overflow-hidden w-full max-w-[min(92vw,500px)] md:max-w-[min(65vw,750px)] mx-auto relative">
               <img
                 src={finalImage}
                 alt="Final compiled frame"

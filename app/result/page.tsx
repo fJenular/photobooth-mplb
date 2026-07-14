@@ -6,12 +6,7 @@ import { ArrowLeft, Camera, CheckCircle2, Download, RotateCcw } from 'lucide-rea
 import { useBooth } from '@/lib/boothContext';
 
 const PHOTO_SLOTS = [
-    { left: 0.04, top: 0.0, width: 0.45, height: 0.25 },
-  { left: 0.04, top: 0.28, width: 0.45, height: 0.25 },
-  { left: 0.04, top: 0.50, width: 0.45, height: 0.25 },
-  { left: 0.54, top: 0.0, width: 0.45, height: 0.25 },
-  { left: 0.52, top: 0.28, width: 0.45, height: 0.25 },
-  { left: 0.52, top: 0.50, width: 0.45, height: 0.25 },
+  { left: 0.0, top: 0.0, width: 1.0, height: 1.0 },
 ];
 
 export default function ResultPage() {
@@ -57,7 +52,7 @@ export default function ResultPage() {
 
       <main className="z-10 grid w-full max-w-6xl flex-1 items-start gap-4 py-4 md:grid-cols-[minmax(0,1fr)_300px] md:gap-5 md:py-5 lg:grid-cols-[minmax(0,1fr)_340px]">
         <section className="order-1 flex min-h-0 items-center justify-center md:sticky md:top-5">
-          <div className="w-full max-w-[min(92vw,430px)] md:max-w-[min(58vw,620px)]">
+          <div className="w-full max-w-[min(92vw,500px)] md:max-w-[min(65vw,750px)] mx-auto">
             <div className="relative rounded-[2rem] border border-white bg-white p-2 shadow-[0_24px_70px_rgba(15,23,42,0.18)] md:rounded-[2.75rem] md:p-3">
               <div className="pointer-events-none absolute -left-3 top-10 hidden h-20 w-20 rounded-3xl bg-blue-500/10 blur-2xl md:block" />
               <div className="pointer-events-none absolute -right-4 bottom-8 hidden h-24 w-24 rounded-full bg-amber-400/20 blur-2xl md:block" />
